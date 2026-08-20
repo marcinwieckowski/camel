@@ -1558,7 +1558,7 @@ public class PrepareCatalogMojo extends AbstractMojo {
                 BasicFileAttributes af = Files.readAttributes(file, BasicFileAttributes.class);
                 BasicFileAttributes at = Files.readAttributes(to, BasicFileAttributes.class);
                 if (af.isRegularFile() && at.isRegularFile() && af.size() == at.size()
-                        && af.lastModifiedTime().compareTo(at.lastAccessTime()) < 0) {
+                        && af.lastModifiedTime().compareTo(at.lastModifiedTime()) < 0) {
                     // if same size and not modified, assume the same
                     return;
                 }

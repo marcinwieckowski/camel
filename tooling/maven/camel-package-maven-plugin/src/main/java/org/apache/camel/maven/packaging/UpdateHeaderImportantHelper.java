@@ -155,8 +155,8 @@ public class UpdateHeaderImportantHelper extends AbstractGeneratorMojo {
 
         String existing = Strings.between(text, KEYS_START_TOKEN, KEYS_END_TOKEN);
         if (existing != null) {
-            // remove leading line breaks etc
-            existing = existing.trim();
+            // remove leading line breaks etc, and normalize any stray CRLF to LF before comparing
+            existing = existing.trim().replace("\r\n", "\n");
             changed = changed.trim();
             if (existing.equals(changed)) {
                 return false;

@@ -166,7 +166,7 @@ public abstract class AbstractGeneratorMojo extends AbstractMojo {
         try {
             StringWriter writer = new StringWriter();
             template.merge(context, writer);
-            updateResource(null, outFile.toPath(), writer.toString());
+            updateResource(null, outFile.toPath(), writer.toString().replace("\r\n", "\n"));
         } catch (VelocityException e) {
             throw new MojoExecutionException(e.getMessage(), e);
         }

@@ -123,7 +123,7 @@ public abstract class AbstractGeneratorMojo extends AbstractMojo {
 
         StringWriter writer = new StringWriter();
         template.merge(context, writer);
-        return writer.toString();
+        return writer.toString().replace("\r\n", "\n");
     }
 
     private static RuntimeInstance createVelocityRuntime() {

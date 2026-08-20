@@ -117,7 +117,7 @@ public class XRefCheckMojo extends AbstractMojo {
                                         .filter(Files::isRegularFile)) {
                                     pageStream
                                             .forEach(page -> {
-                                                Path rel = pagesDir.relativize(page);
+                                                String rel = pagesDir.relativize(page).toString().replace('\\', '/');
                                                 pages.put(component + ":" + m + ":" + rel, page);
                                             });
                                 }

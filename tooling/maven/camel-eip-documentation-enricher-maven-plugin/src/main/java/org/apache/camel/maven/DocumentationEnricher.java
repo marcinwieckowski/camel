@@ -145,7 +145,7 @@ public class DocumentationEnricher {
     private String formatTextContent(Element item, String textContent) {
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append("\n")
-                .append(WordUtils.wrap(textContent, Constants.WRAP_LENGTH))
+                .append(WordUtils.wrap(textContent, Constants.WRAP_LENGTH, "\n", false))
                 .append("\n");
         // Fix closing tag intention.
         stringBuilder.append(Constants.DEFAULT_XML_INTENTION);

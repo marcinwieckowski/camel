@@ -169,7 +169,7 @@ public class GenerateYamlSchemaMojo extends GenerateYamlSupportMojo {
 
             StringWriter sw = new StringWriter();
             mapper.writerWithDefaultPrettyPrinter().writeValue(sw, root);
-            FileUtil.updateFile(outputFile.toPath(), sw.toString());
+            FileUtil.updateFile(outputFile.toPath(), sw.toString().replace("\r\n", "\n"));
         } catch (IOException e) {
             throw new MojoFailureException(e.getMessage(), e);
         }

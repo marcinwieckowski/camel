@@ -17,10 +17,8 @@
 package org.apache.camel.maven;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.StringWriter;
-import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -246,7 +244,7 @@ public class EipDocumentationEnricherMojo extends AbstractMojo {
         StreamResult result = new StreamResult(sw);
         DOMSource source = new DOMSource(document);
         transformer.transform(source, result);
-        return sw.toString();
+        return sw.toString().replace("\r\n", "\n");
     }
 
     private boolean jsonFileExistsForElement(
@@ -316,9 +314,8 @@ public class EipDocumentationEnricherMojo extends AbstractMojo {
     }
 
     private void saveToFile(Document document, File outputFile, String xml) throws IOException {
-        try (FileOutputStream os = new FileOutputStream(outputFile)) {
-            os.write(xml.getBytes(StandardCharsets.UTF_8));
-        }
+        // only write if the content actually changed, to avoid needlessly touching the file on every build
+        org.apache.camel.tooling.util.FileUtil.updateFile(outputFile.toPath(), xml);
     }
 
     private void validateIsFile(File file, String name) throws MojoExecutionException {

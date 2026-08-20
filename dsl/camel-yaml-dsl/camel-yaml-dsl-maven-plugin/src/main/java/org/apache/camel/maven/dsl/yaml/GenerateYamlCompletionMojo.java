@@ -137,7 +137,7 @@ public class GenerateYamlCompletionMojo extends AbstractMojo {
             // write output
             StringWriter sw = new StringWriter();
             mapper.writeValue(sw, root);
-            FileUtil.updateFile(outputFile.toPath(), sw.toString());
+            FileUtil.updateFile(outputFile.toPath(), sw.toString().replace("\r\n", "\n"));
             getLog().info("Generated YAML DSL completion tree: " + outputFile);
 
         } catch (IOException e) {

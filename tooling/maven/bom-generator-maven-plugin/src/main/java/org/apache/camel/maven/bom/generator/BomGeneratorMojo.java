@@ -247,7 +247,7 @@ public class BomGeneratorMojo extends AbstractMojo {
         try (StringWriter out = new StringWriter()) {
             StreamResult result = new StreamResult(out);
             transformer.transform(source, result);
-            content = out.toString();
+            content = out.toString().replace("\r\n", "\n");
         }
 
         // Fix header formatting problem

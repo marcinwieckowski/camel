@@ -125,7 +125,7 @@ public class PrepareCamelJBangDocMojo extends AbstractGeneratorMojo {
             throw new MojoExecutionException("Error processing mvel template `" + templateName + "`", e);
         }
 
-        return sb.toString();
+        return sb.toString().replace("\r\n", "\n");
     }
 
     private boolean updateOptionsIn(final File file, final String kind, final String changed) throws MojoExecutionException {

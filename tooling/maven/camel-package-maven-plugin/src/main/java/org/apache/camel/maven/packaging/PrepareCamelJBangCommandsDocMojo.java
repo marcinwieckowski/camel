@@ -120,7 +120,8 @@ public class PrepareCamelJBangCommandsDocMojo extends AbstractGeneratorMojo {
             ctx.put("commands", model.getCommands());
 
             String content
-                    = (String) TemplateRuntime.eval(template, ctx, Collections.singletonMap("util", MvelHelper.INSTANCE));
+                    = ((String) TemplateRuntime.eval(template, ctx, Collections.singletonMap("util", MvelHelper.INSTANCE)))
+                            .replace("\r\n", "\n");
 
             Path indexFile = docDir.toPath().resolve("jbang-commands/camel-jbang-commands.adoc");
             Files.createDirectories(indexFile.getParent());
@@ -178,7 +179,8 @@ public class PrepareCamelJBangCommandsDocMojo extends AbstractGeneratorMojo {
             ctx.put("examplesFileName", examplesFileName);
 
             String content
-                    = (String) TemplateRuntime.eval(template, ctx, Collections.singletonMap("util", MvelHelper.INSTANCE));
+                    = ((String) TemplateRuntime.eval(template, ctx, Collections.singletonMap("util", MvelHelper.INSTANCE)))
+                            .replace("\r\n", "\n");
 
             Files.createDirectories(cmdFile.getParent());
             updateResource(buildContext, cmdFile, content);
